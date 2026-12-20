@@ -38,6 +38,7 @@
 1. 将 `chusan_practice.dll` 与 `chusan_practice.ini` 复制到游戏 `bin` 目录（默认 `D:\CHUNITHM\bin\`）。
 2. 在 `start.bat` 中所有 `inject_x86.exe ... chusanApp.exe` 行、`chusanApp.exe` 之前加入 `-k chusan_practice.dll`，参考如下：
 
+
    rem check if duolinguo.dll exists
    
 if exist "duolinguo.dll" (
@@ -53,6 +54,7 @@ if exist "duolinguo.dll" (
     inject_x86.exe -d -k chusanhook.dll -k chusan_practice.dll chusanApp.exe
     
 )
+
 
 4. 运行 `start.bat` 进入游戏，进歌后按热键 4。
 
