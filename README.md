@@ -3,13 +3,20 @@
 在 `chusanApp.exe`（CHUNITHM MATE 2.50.0，32 位，segatools 环境）中注入的 DLL，为游戏加入局内练习模式：可调倍速、段落选区、鼠标 UI、快速重开、退出结算。
 
 本mod由deepseekharness制作
+
 用于在局内实际练习谱面，搭配慢速播放等功能
+
 本mod仅在CHUNITHM MATE版本上进行测试，其他版本并未进行过测试，在其他版本使用时可能会出现bug
+
 段落重开时谱面会直接跳到段落选择点前 2 秒的缓冲位置，同时note会闪现（没有做出类似astrodx谱面流动的效果，工程量可能比这一整个mod花的时间还多）；选择点之前的音符在 2 秒预卷中可能被判 MISS。
+
 音频 seek 基于 CRI AtomEx 起音偏移，精度约毫秒级，实机可能有轻微偏差。
+
 `assets/` 中的 PNG 为占位素材，当前构建不加载；界面为纯色绘制 + 系统字体（Microsoft YaHei）。
 
+
 > 非官方 mod，仅用于个人练习/研究。请使用自己合法拥有的游戏与账号，与 SEGA / CHUNITHM 官方无关。
+
 
 ## 功能介绍
 
@@ -29,15 +36,22 @@
 2. 在 `start.bat` 中所有 `inject_x86.exe ... chusanApp.exe` 行、`chusanApp.exe` 之前加入 `-k chusan_practice.dll`，参考如下：
 
    rem check if duolinguo.dll exists
+   
 if exist "duolinguo.dll" (
+
     echo Found duolinguo.dll, injecting...
+    
     inject_x86.exe -d -k chusanhook.dll -k duolinguo.dll -k chusan_practice.dll chusanApp.exe
+    
 ) else (
+
     rem echo duolinguo.dll not found. Proceeding without it...
+    
     inject_x86.exe -d -k chusanhook.dll -k chusan_practice.dll chusanApp.exe
+    
 )
 
-3. 运行 `start.bat` 进入游戏，进歌后按热键 4。
+4. 运行 `start.bat` 进入游戏，进歌后按热键 4。
 
 也可以在本目录运行（会复制文件并自动修补 `start.bat`，备份为 `start.bat.bak`）：
 
